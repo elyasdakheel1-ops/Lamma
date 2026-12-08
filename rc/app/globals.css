@@ -1,0 +1,47 @@
+
+@import "tailwindcss";
+
+:root {
+  --maroon: #641F36;
+  --ivory: #F2E9DA;
+  --charcoal: #242326;
+  --background: #F2E9DA;
+  --foreground: #242326;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  direction: rtl;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--maroon);
+  color: var(--ivory);
+}
