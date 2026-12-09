@@ -2,11 +2,13 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import "./new-match.css";
 
 export default function NewMatchPage() {
   const [teamOne, setTeamOne] = useState("");
   const [teamTwo, setTeamTwo] = useState("");
+  const router = useRouter();
 
   function handleStart() {
     if (!teamOne.trim() || !teamTwo.trim()) {
@@ -14,7 +16,12 @@ export default function NewMatchPage() {
       return;
     }
 
-    alert("تم تسجيل الفريقين. سنكمل ربط المباراة لاحقاً.");
+    const params = new URLSearchParams({
+      teamOne: teamOne.trim(),
+      teamTwo: teamTwo.trim(),
+    });
+
+    router.push(`/judge/categories?${params.toString()}`);
   }
 
   return (
