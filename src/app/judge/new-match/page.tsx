@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from "react";
+import "./new-match.css";
 
 export default function NewMatchPage() {
   const [teamOne, setTeamOne] = useState("");
@@ -13,7 +14,7 @@ export default function NewMatchPage() {
       return;
     }
 
-    alert("تم تسجيل الفريقين. سنكمل ربط بدء المباراة في الخطوة القادمة.");
+    alert("تم تسجيل الفريقين. سنكمل ربط المباراة لاحقاً.");
   }
 
   return (
