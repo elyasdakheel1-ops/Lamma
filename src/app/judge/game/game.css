@@ -1,0 +1,119 @@
+
+.game-scores {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.game-scores > div {
+  background: #fff;
+  border: 2px solid #e8e3df;
+  border-radius: 16px;
+  padding: 18px 10px;
+  text-align: center;
+}
+
+.game-scores h3 {
+  font-size: 15px;
+  margin-bottom: 10px;
+  color: #242326;
+}
+
+.game-scores strong {
+  font-size: 32px;
+  color: #641f36;
+}
+
+.game-scores .active-team {
+  border-color: #641f36;
+  background: #f8f0f2;
+}
+
+.game-timer {
+  background: #641f36;
+  color: #f2e9da;
+  border-radius: 18px;
+  padding: 22px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 20px 0;
+}
+
+.game-timer span,
+.game-timer small {
+  font-size: 13px;
+}
+
+.game-timer strong {
+  font-size: 48px;
+  line-height: 1.2;
+}
+
+.game-question {
+  background: #fff;
+  border: 1px solid #e8e3df;
+  border-radius: 16px;
+  padding: 22px 16px;
+  margin: 20px 0;
+  text-align: center;
+}
+
+.game-question > span {
+  color: #8a7d80;
+  font-size: 13px;
+}
+
+.game-question h2 {
+  color: #242326;
+  font-size: 20px;
+  margin: 12px 0;
+}
+
+.game-question p {
+  color: #8a7d80;
+  font-size: 13px;
+}
+
+.game-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0;
+}
+
+.game-categories h3 {
+  width: 100%;
+  font-size: 15px;
+}
+
+.game-categories span {
+  background: #f2e9da;
+  color: #641f36;
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+.game-note {
+  color: #8a7d80;
+  font-size: 12px;
+  text-align: center;
+  margin-top: 24px;
+}
+
+@media (max-width: 380px) {
+  .game-scores {
+    gap: 8px;
+  }
+
+  .game-scores strong {
+    font-size: 26px;
+  }
+
+  .game-question h2 {
+    font-size: 17px;
+  }
+}
