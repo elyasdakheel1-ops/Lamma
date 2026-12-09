@@ -1,0 +1,33 @@
+
+.team-form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  margin-top: 35px;
+}
+
+.team-form label {
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--maroon);
+  margin-top: 10px;
+}
+
+.team-form input {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #d8cdbd;
+  border-radius: 10px;
+  background: #fffaf2;
+  color: var(--charcoal);
+  outline: none;
+  direction: rtl;
+}
+
+.team-form input:focus {
+  border-color: var(--maroon);
+}
+
+.team-form .judge-start {
+  margin-top: 20px;
+}
