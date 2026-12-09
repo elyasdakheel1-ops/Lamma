@@ -19,9 +19,12 @@ export default function JudgePage() {
           جهّز الفريقين، اختر الفئات، وابدأ المنافسة.
         </p>
 
-        <button className="judge-start">
+        <Link
+          href="/judge/new-match"
+          className="judge-start"
+        >
           ابدأ مباراة جديدة
-        </button>
+        </Link>
 
         <div className="judge-options">
           <Link href="/how-to-play">طريقة اللعب</Link>
