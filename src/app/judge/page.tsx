@@ -1,4 +1,7 @@
 
+import Link from "next/link";
+import "./judge.css";
+
 export default function JudgePage() {
   return (
     <main className="judge-page">
@@ -9,7 +12,9 @@ export default function JudgePage() {
 
       <section className="judge-content">
         <p className="judge-label">لوحة التحكيم</p>
+
         <h1>خَمِّنها</h1>
+
         <p>
           جهّز الفريقين، اختر الفئات، وابدأ المنافسة.
         </p>
@@ -19,8 +24,8 @@ export default function JudgePage() {
         </button>
 
         <div className="judge-options">
-          <div>طريقة اللعب</div>
-          <div>طريقة التحكيم</div>
+          <Link href="/how-to-play">طريقة اللعب</Link>
+          <Link href="/judging">طريقة التحكيم</Link>
         </div>
       </section>
     </main>
