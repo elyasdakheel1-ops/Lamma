@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import "./game.css";
 
 export default function GamePage() {
   const [teamOne, setTeamOne] = useState("الفريق الأول");
