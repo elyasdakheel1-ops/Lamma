@@ -1,7 +1,8 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 
 const categories = [
   { name: "الرياضة وكرة القدم", color: "#2876C7" },
@@ -17,7 +18,16 @@ const categories = [
 ];
 
 export default function CategoriesPage() {
+  const router = useRouter();
   const [selected, setSelected] = useState<string[]>([]);
+  const [teamOne, setTeamOne] = useState("");
+  const [teamTwo, setTeamTwo] = useState("");
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    setTeamOne(params.get("teamOne") || "");
+    setTeamTwo(params.get("teamTwo") || "");
+  }, []);
 
   function toggleCategory(name: string) {
     setSelected((current) => {
@@ -25,10 +35,22 @@ export default function CategoriesPage() {
         return current.filter((item) => item !== name);
       }
 
-      if (current.length === 5) return current;
+      if (current.length >= 5) return current;
 
       return [...current, name];
     });
+  }
+
+  function confirmCategories() {
+    if (selected.length !== 5) return;
+
+    const params = new URLSearchParams({
+      teamOne,
+      teamTwo,
+      categories: JSON.stringify(selected),
+    });
+
+    router.push(`/judge/game?${params.toString()}`);
   }
 
   return (
@@ -41,9 +63,7 @@ export default function CategoriesPage() {
       <section className="judge-content">
         <p className="judge-label">إعداد المباراة</p>
         <h1>اختر الفئات</h1>
-        <p>
-          اتفق الفريقان على خمس فئات لخوض التحدي.
-        </p>
+        <p>اتفق الفريقان على خمس فئات لخوض التحدي.</p>
 
         <p style={{ margin: "25px 0", fontWeight: "bold" }}>
           الفئات المختارة: {selected.length} / 5
@@ -64,9 +84,7 @@ export default function CategoriesPage() {
                 style={{
                   padding: "20px 10px",
                   borderRadius: "12px",
-                  border: active
-                    ? "3px solid #641F36"
-                    : "1px solid #d8cdbd",
+                  border: active ? "3px solid #641F36" : "1px solid #d8cdbd",
                   background: active ? "#641F3615" : "#fffaf2",
                   color: "#242326",
                   fontWeight: "bold",
@@ -90,6 +108,7 @@ export default function CategoriesPage() {
 
         <button
           className="judge-start"
+          onClick={confirmCategories}
           disabled={selected.length !== 5}
           style={{
             marginTop: "25px",
