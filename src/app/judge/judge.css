@@ -1,0 +1,82 @@
+
+.judge-page {
+  min-height: 100vh;
+  background: var(--ivory);
+  padding: 28px 7%;
+  display: flex;
+  flex-direction: column;
+}
+
+.judge-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #d8cdbd;
+  color: var(--charcoal);
+  font-weight: bold;
+}
+
+.judge-logo {
+  color: var(--maroon);
+  font-size: 32px;
+  font-weight: 900;
+}
+
+.judge-content {
+  width: 100%;
+  max-width: 650px;
+  margin: auto;
+  padding: 75px 0;
+}
+
+.judge-label {
+  color: var(--maroon);
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.judge-content h1 {
+  font-size: clamp(42px, 8vw, 64px);
+  color: var(--maroon);
+  margin-bottom: 15px;
+}
+
+.judge-content > p:not(.judge-label) {
+  color: #716b66;
+  line-height: 2;
+  margin-bottom: 30px;
+}
+
+.judge-start {
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  padding: 17px;
+  background: var(--maroon);
+  color: var(--ivory);
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.judge-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.judge-options div {
+  border: 1px solid #d8cdbd;
+  border-radius: 10px;
+  padding: 20px 12px;
+  text-align: center;
+  font-weight: bold;
+  color: var(--charcoal);
+}
+
+@media (max-width: 500px) {
+  .judge-options {
+    grid-template-columns: 1fr;
+  }
+}
